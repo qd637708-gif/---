@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>区域国别研究平台 · 竞品分析报告</title>
+    <style>
+        :root {
+            --bg: #f8f9fb;
+            --card-bg: #ffffff;
+            --text: #1a1a2e;
+            --text-secondary: #4a4a6a;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --border-light: #f0f0f5;
+            --accent: #1e3a5f;
+            --highlight: #0f6fbf;
+            --sidebar-width: 220px;
+            --tag-bg: #eef2ff;
+            --tag-text: #4f46e5;
+            --tag-green-bg: #ecfdf5;
+            --tag-green-text: #059669;
+            --tag-orange-bg: #fff7ed;
+            --tag-orange-text: #ea580c;
+            --tag-red-bg: #fef2f2;
+            --tag-red-text: #dc2626;
+            --tag-blue-bg: #eff6ff;
+            --tag-blue-text: #2563eb;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.04);
+            --radius-sm: 6px;
+            --radius: 8px;
+            --radius-lg: 12px;
+            --font-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: #0f1d2f;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        .sidebar-header {
+            padding: 24px 18px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+        }
+        .sidebar-header .logo {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+        .sidebar-header .version {
+            font-size: 0.68rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 3px;
+        }
+        .sidebar-nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px 0;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+        }
+        .sidebar-nav::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-nav::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar-nav::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            padding: 9px 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+            gap: 8px;
+            white-space: nowrap;
+        }
+        .sidebar-nav a:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+        }
+        .sidebar-nav a.active {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border-left-color: #3b82f6;
+            font-weight: 600;
+        }
+        .sidebar-nav a .nav-icon {
+            width: 18px;
+            text-align: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        .sidebar-footer {
+            padding: 12px 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.68rem;
+            color: rgba(255, 255, 255, 0.4);
+            flex-shrink: 0;
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 28px 36px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .report-header {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px 32px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .report-header .header-left h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -0.02em;
+            margin-bottom: 2px;
+        }
+        .report-header .header-left .subtitle {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+        .report-header .header-meta span {
+            background: #f3f4f6;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            margin-left: 8px;
+        }
+
+        .section {
+            margin-bottom: 36px;
+            scroll-margin-top: 16px;
+        }
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .section-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            background: var(--card-bg);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+            min-width: 700px;
+        }
+        table thead th {
+            background: #f9fafb;
+            padding: 11px 13px;
+            text-align: left;
+            font-weight: 700;
+            color: var(--accent);
+            border-bottom: 2px solid var(--border);
+            font-size: 0.78rem;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+        table tbody td {
+            padding: 10px 13px;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            vertical-align: middle;
+        }
+        table tbody tr:hover {
+            background: #fafbfc;
+        }
+        table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .platform-name {
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .tag-blue {
+            background: var(--tag-blue-bg);
+            color: var(--tag-blue-text);
+        }
+        .tag-green {
+            background: var(--tag-green-bg);
+            color: var(--tag-green-text);
+        }
+        .tag-orange {
+            background: var(--tag-orange-bg);
+            color: var(--tag-orange-text);
+        }
+        .tag-red {
+            background: var(--tag-red-bg);
+            color: var(--tag-red-text);
+        }
+        .tag-purple {
+            background: #f5f3ff;
+            color: #7c3aed;
+        }
+        .tag-cyan {
+            background: #ecfeff;
+            color: #0891b2;
+        }
+        .check-mark {
+            color: #059669;
+            font-weight: 700;
+        }
+        .cross-mark {
+            color: #d1d5db;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px 22px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 18px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+        }
+
+        .opportunity-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px 18px;
+            box-shadow: var(--shadow);
+        }
+        .opportunity-level .star {
+            color: #f59e0b;
+        }
+        .opportunity-level .star-empty {
+            color: #e5e7eb;
+        }
+        .opportunity-title {
+            font-weight: 700;
+            margin: 5px 0;
+            font-size: 0.95rem;
+        }
+        .opportunity-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 900px) {
+            :root {
+                --sidebar-width: 190px;
+            }
+            .main-content {
+                padding: 20px;
+            }
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            table {
+                min-width: 600px;
+                font-size: 0.78rem;
+            }
+        }
+        @media (max-width: 700px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                flex-wrap: wrap;
+                overflow-x: auto;
+                padding: 6px 10px;
+            }
+            .sidebar-header,
+            .sidebar-footer {
+                display: none;
+            }
+            .sidebar-nav {
+                display: flex;
+                flex-direction: row;
+                gap: 2px;
+                padding: 2px 0;
+                overflow-y: visible;
+            }
+            .sidebar-nav a {
+                padding: 6px 10px;
+                font-size: 0.73rem;
+                border-left: none;
+                border-bottom: 2px solid transparent;
+                white-space: nowrap;
+            }
+            .sidebar-nav a.active {
+                border-bottom-color: #3b82f6;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 14px;
+            }
+            .report-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">🌍 区域国别研究<br>竞品分析报告</div>
+            <div class="version">版本 V2.0 · 2026年6月</div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#overview" class="active"><span class="nav-icon">📋</span>一、竞品概览</a>
+            <a href="#data-collection"><span class="nav-icon">📡</span>二、数据采集</a>
+            <a href="#translation"><span class="nav-icon">🌐</span>三、翻译能力</a>
+            <a href="#analysis-tools"><span class="nav-icon">🔬</span>四、分析工具</a>
+            <a href="#collaboration"><span class="nav-icon">👥</span>五、协作教学</a>
+            <a href="#positioning"><span class="nav-icon">⚖️</span>六、优劣势矩阵</a>
+            <a href="#opportunities"><span class="nav-icon">💡</span>七、市场机会</a>
+            <a href="#pricing-cases"><span class="nav-icon">💰</span>八、付费与案例</a>
+        </nav>
+        <div class="sidebar-footer">共9个竞品 · 6大维度</div>
+    </aside>
+
+    <main class="main-content">
+        <div class="report-header">
+            <div class="header-left">
+                <h1>区域国别研究平台竞品分析</h1>
+                <p class="subtitle">覆盖9大主流平台 · 全维度功能对比 · 市场机会洞察 · 付费模式与案例参考</p>
+            </div>
+            <div class="header-meta">
+                <span>📅 2026年6月</span>
+                <span>📊 9个竞品</span>
+                <span>🔍 6大维度</span>
+            </div>
+        </div>
+
+        <!-- 一、竞品概览 -->
+        <section class="section" id="overview">
+            <h2 class="section-title">一、竞品概览</h2>
+            <p class="section-desc">目前市场上服务区域国别研究的数字平台，按其基因可分为四类：情报采集与管理类、学术研究与写作类、协作与教学类、综合情报与报告类。</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>类别</th><th>平台</th><th>开发主体</th><th>核心基因</th><th>一句话定位</th></tr></thead>
+                    <tbody>
+                        <tr><td rowspan="3"><span class="tag tag-blue">情报采集与管理</span></td><td class="platform-name">才博教育</td><td>教育信息化服务商</td><td>情报采集流程 + 站点管理</td><td>监测管理工作台</td></tr>
+                        <tr><td class="platform-name">华之译</td><td>语言服务技术</td><td>多语种抓取 + 人工编审</td><td>"采编一体化"系统</td></tr>
+                        <tr><td class="platform-name">云译科技</td><td>机器翻译技术公司</td><td>翻译引擎 + 知识图谱</td><td>翻译与关联发现工具</td></tr>
+                        <tr><td rowspan="2"><span class="tag tag-green">学术研究与写作</span></td><td class="platform-name">知网AI学术研究助手</td><td>知网</td><td>学术文献库 + 大模型</td><td>研读与写作助手</td></tr>
+                        <tr><td class="platform-name">星火科研助手</td><td>科大讯飞</td><td>星火大模型 + NLP</td><td>学术认知加工厂</td></tr>
+                        <tr><td rowspan="2"><span class="tag tag-orange">协作与教学</span></td><td class="platform-name">伯索云学堂</td><td>伯索科技</td><td>在线教学SaaS</td><td>教学与协作研讨平台</td></tr>
+                        <tr><td class="platform-name">外研在线CRSDP</td><td>外研社</td><td>内容资源 + 项目管理</td><td>研究资源整合平台</td></tr>
+                        <tr><td rowspan="2"><span class="tag tag-purple">综合情报与报告</span></td><td class="platform-name">YiSight</td><td>数据智能服务商</td><td>大模型 + 知识库</td><td>"采-管-用"AI情报平台</td></tr>
+                        <tr><td class="platform-name">传神语联</td><td>传神语联</td><td>语联网翻译网络</td><td>情报生产平台</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 二、数据采集 -->
+        <section class="section" id="data-collection">
+            <h2 class="section-title">二、数据来源与采集能力</h2>
+            <p class="section-desc">关键发现：<strong>自带权威内容</strong>是CRSDP独家优势；用户自建采集是主流模式，语种支持差异大。</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>平台</th><th>数据来源</th><th>采集方式</th><th>支持语种</th><th>特色</th></tr></thead>
+                    <tbody>
+                        <tr><td class="platform-name">外研在线CRSDP</td><td><span class="tag tag-green">自带权威素材</span></td><td>预置</td><td>多语种</td><td>舆情预警</td></tr>
+                        <tr><td class="platform-name">才博教育</td><td>自建站点</td><td>自动采集</td><td>多语种</td><td>站点管理</td></tr>
+                        <tr><td class="platform-name">华之译</td><td>配置站点</td><td>实时/定时</td><td>12种</td><td>预警同步</td></tr>
+                        <tr><td class="platform-name">云译科技</td><td>公开信息</td><td>自动抓取</td><td><span class="tag tag-blue">百种语言</span></td><td>自研引擎</td></tr>
+                        <tr><td class="platform-name">YiSight</td><td>导入+检索</td><td>站点管理</td><td>50+语种</td><td>多维筛选</td></tr>
+                        <tr><td class="platform-name">知网AI助手</td><td>知网全库</td><td>数据库检索</td><td>中英文</td><td>—</td></tr>
+                        <tr><td class="platform-name">星火科研助手</td><td>用户上传</td><td>无</td><td>中英</td><td>—</td></tr>
+                        <tr><td class="platform-name">伯索云学堂</td><td>团队上传</td><td>无</td><td>无内置</td><td>—</td></tr>
+                        <tr><td class="platform-name">传神语联</td><td>多语种信息</td><td>可能具备</td><td>人工+AI</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 三、翻译能力 -->
+        <section class="section" id="translation">
+            <h2 class="section-title">三、翻译能力对比</h2>
+            <p class="section-desc">云译<strong>算法级</strong>、传神<strong>人工级</strong>、华之译<strong>编审级</strong>，构成三个精度层级。</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>平台</th><th>翻译方式</th><th>特色</th><th>精度</th></tr></thead>
+                    <tbody>
+                        <tr><td>传神语联</td><td>AI+百万译员</td><td>精度最高</td><td><span class="tag tag-red">人工级</span></td></tr>
+                        <tr><td>华之译</td><td>机翻+人工校对</td><td>编审译文</td><td><span class="tag tag-orange">编审级</span></td></tr>
+                        <tr><td>云译科技</td><td>自研引擎</td><td>小语种优化</td><td><span class="tag tag-blue">算法级</span></td></tr>
+                        <tr><td>YiSight</td><td>段级对照</td><td>保留原文信息</td><td><span class="tag tag-cyan">工具级</span></td></tr>
+                        <tr><td>CRSDP</td><td>内置翻译</td><td>基础工具</td><td><span class="tag tag-cyan">工具级</span></td></tr>
+                        <tr><td>才博教育</td><td>AI集成</td><td>通用接口</td><td><span class="tag tag-cyan">工具级</span></td></tr>
+                        <tr><td>知网/星火</td><td>学术翻译</td><td>语境优化</td><td><span class="tag tag-cyan">工具级</span></td></tr>
+                        <tr><td>伯索云学堂</td><td>无</td><td>—</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 四、分析工具 -->
+        <section class="section" id="analysis-tools">
+            <h2 class="section-title">四、核心分析工具矩阵</h2>
+            <p class="section-desc"><strong>AI报告生成</strong>是YiSight独家能力；<strong>对比分析</strong>是才博/CRSDP高端工具；<strong>知识图谱</strong>是云译壁垒。</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>平台</th><th>要点提炼</th><th>对比分析</th><th>知识图谱</th><th>AI问答</th><th>报告生成</th><th>选题分析</th></tr></thead>
+                    <tbody>
+                        <tr><td>YiSight</td><td>✔</td><td>✘</td><td>✘</td><td>✔</td><td><span class="tag tag-green">✔ 智能体</span></td><td>✘</td></tr>
+                        <tr><td>CRSDP</td><td>✔</td><td><span class="tag tag-blue">✔ 核心</span></td><td>✘</td><td>✔</td><td>✘</td><td>✘</td></tr>
+                        <tr><td>才博教育</td><td>✔</td><td><span class="tag tag-blue">✔ 核心</span></td><td>✘</td><td>✔</td><td>简报</td><td><span class="tag tag-orange">✔</span></td></tr>
+                        <tr><td>云译科技</td><td>✘</td><td>✘</td><td><span class="tag tag-green">✔ 壁垒</span></td><td>✘</td><td>简报</td><td>✘</td></tr>
+                        <tr><td>知网AI助手</td><td>✔</td><td>✘</td><td>✘</td><td>✔</td><td>综述</td><td>✘</td></tr>
+                        <tr><td>星火科研助手</td><td>✔</td><td>✔</td><td>✘</td><td>✔</td><td>综述</td><td>✘</td></tr>
+                        <tr><td>华之译</td><td>✘</td><td>✘</td><td>✘</td><td>✘</td><td>✘</td><td>✘</td></tr>
+                        <tr><td>伯索云学堂</td><td>✔</td><td>✘</td><td>✘</td><td>✔</td><td>✘</td><td>✘</td></tr>
+                        <tr><td>传神语联</td><td>✘</td><td>✘</td><td>推测</td><td>✘</td><td>✘</td><td>✘</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 五、协作与教学 -->
+        <section class="section" id="collaboration">
+            <h2 class="section-title">五、团队协作与教学能力</h2>
+            <p class="section-desc"><strong>教学功能</strong>仅伯索和CRSDP覆盖；<strong>协作</strong>多数仅共享资源，缺乏实时互动。</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>平台</th><th>协作方式</th><th>教学功能</th><th>组织方式</th><th>核心产出</th></tr></thead>
+                    <tbody>
+                        <tr><td>CRSDP</td><td>项目制</td><td>课程资源</td><td><span class="tag tag-green">项目制</span></td><td>素材汇编、简报</td></tr>
+                        <tr><td>伯索云学堂</td><td>实时研讨</td><td><span class="tag tag-orange">核心：直播/微课</span></td><td>课堂/课题组</td><td>知识库、纪要</td></tr>
+                        <tr><td>华之译</td><td>编译协作</td><td>无</td><td>采编流程</td><td>素材库</td></tr>
+                        <tr><td>YiSight</td><td>团队库共享</td><td>无</td><td>知识库+报告</td><td>AI报告初稿</td></tr>
+                        <tr><td>才博教育</td><td>素材库共享</td><td>无</td><td>任务/站点制</td><td>对比报告</td></tr>
+                        <tr><td>传神语联</td><td>翻译协作</td><td>无</td><td>翻译项目制</td><td>编译报告</td></tr>
+                        <tr><td>知网/星火</td><td>无</td><td>无</td><td>单次使用</td><td>论文/综述</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 六、优劣势矩阵 -->
+        <section class="section" id="positioning">
+            <h2 class="section-title">六、竞品定位与优劣势矩阵</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>平台</th><th>核心优势</th><th>核心劣势</th><th>标签</th></tr></thead>
+                    <tbody>
+                        <tr><td>CRSDP</td><td>自带权威内容、项目制</td><td>无采集、无AI报告</td><td><span class="tag tag-green">内容驱动型</span></td></tr>
+                        <tr><td>才博教育</td><td>采集灵活、对比分析强</td><td>无内容、无图谱</td><td><span class="tag tag-blue">流程管理型</span></td></tr>
+                        <tr><td>华之译</td><td>人工编审、事件脉络</td><td>语种有限、无高级分析</td><td><span class="tag tag-orange">质量控制型</span></td></tr>
+                        <tr><td>云译科技</td><td>翻译引擎、知识图谱</td><td>无协作、无采集管理</td><td><span class="tag tag-purple">翻译技术型</span></td></tr>
+                        <tr><td>YiSight</td><td>AI报告生成、一体化</td><td>无权威内容</td><td><span class="tag tag-red">AI生成型</span></td></tr>
+                        <tr><td>知网AI助手</td><td>文献垄断、综述生成</td><td>无采集</td><td><span class="tag tag-cyan">学术资源型</span></td></tr>
+                        <tr><td>星火科研助手</td><td>本地文献、大模型灵活</td><td>无数据库、无协作</td><td><span class="tag tag-blue">认知加工型</span></td></tr>
+                        <tr><td>伯索云学堂</td><td>教学研讨成熟</td><td>无研究功能</td><td><span class="tag tag-green">教学协作型</span></td></tr>
+                        <tr><td>传神语联</td><td>人工翻译精度高</td><td>技术属性弱</td><td><span class="tag tag-orange">翻译服务型</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 七、市场机会 -->
+        <section class="section" id="opportunities">
+            <h2 class="section-title">七、市场空白与机会分析</h2>
+            <p class="section-desc">当前九大平台未充分覆盖的领域，星级越高代表机会越大。</p>
+            <div class="grid-3">
+                <div class="opportunity-card"><div class="opportunity-level"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><div class="opportunity-title">🎓 人才培养与科研融合</div><p class="opportunity-desc">伯索无内容，CRSDP教学弱，教研一体化仍是空白。</p></div>
+                <div class="opportunity-card"><div class="opportunity-level"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><div class="opportunity-title">🤖 AI报告自动生成</div><p class="opportunity-desc">仅YiSight具备，市场蓝海，成熟度待验证。</p></div>
+                <div class="opportunity-card"><div class="opportunity-level"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span></div><div class="opportunity-title">🌍 非通用小语种处理</div><p class="opportunity-desc">东南亚、中亚、非洲语种从采集到翻译全链路缺口。</p></div>
+                <div class="opportunity-card"><div class="opportunity-level"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span></div><div class="opportunity-title">🔗 跨平台数据互通</div><p class="opportunity-desc">各平台独立运作，缺乏串联形成完整工作流。</p></div>
+                <div class="opportunity-card"><div class="opportunity-level"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span><span class="star-empty">★</span></div><div class="opportunity-title">🔍 选题分析与热点发现</div><p class="opportunity-desc">仅才博具备，帮助研究者发现空白选题是刚需。</p></div>
+                <div class="opportunity-card"><div class="opportunity-level"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span><span class="star-empty">★</span></div><div class="opportunity-title">📊 决策可视化大屏</div><p class="opportunity-desc">多数平台缺乏面向政策汇报的可视化呈现能力。</p></div>
+            </div>
+        </section>
+
+        <!-- 八、付费模式与案例费用对照 -->
+        <section class="section" id="pricing-cases">
+            <h2 class="section-title">八、付费模式与案例费用对照</h2>
+            <p class="section-desc">整合了各平台的付费模式、已知成功案例及对应的价格区间，便于商业评估。</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>平台</th>
+                            <th>付费模式</th>
+                            <th>核心收费逻辑</th>
+                            <th>已知案例/落地情况</th>
+                            <th>费用/价格信息</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="platform-name">才博教育</td>
+                            <td>SaaS订阅 + 项目定制</td>
+                            <td>按团队规模/功能包收费</td>
+                            <td>多所高校区域国别研究平台定制开发；学术会议多次展示</td>
+                            <td>推测年费 <strong>5万-20万元/年</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="platform-name">知网AI助手</td>
+                            <td>机构年费 + 个人增值</td>
+                            <td>基础权限随机构账号，AI增强功能需加购</td>
+                            <td>集成于知网个人/机构版，覆盖大多数高校</td>
+                            <td>个人增值版约 <strong>199元/年</strong>；机构版另议</td>
+                        </tr>
+                        <tr>
+                            <td class="platform-name">云译科技</td>
+                            <td>SaaS订阅 + 按量计费</td>
+                            <td>按翻译字符数/API调用次数收费</td>
+                            <td>机器翻译引擎服务多家企业；知识图谱与高校合作</td>
+                            <td>API约 <strong>0.0005-0.002元/字符</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="platform-name">星火科研助手</td>
+                            <td>SaaS订阅（个人/团队）</td>
+                            <td>按使用时长或功能包收费</td>
+                            <td>与中科大、中山大学等高校合作试用</td>
+                            <td>个人版约 <strong>99元/年</strong>；团队版另议</td>
+                        </tr>
+                        <tr>
+                            <td class="platform-name">伯索云学堂</td>
+                            <td>SaaS年费 + 增值服务</td>
+                            <td>按并发数/功能模块/存储空间收费</td>
+                            <td>服务新东方、学而思等3000+机构；高校案例极罕见</td>
+                            <td>标准版 <strong>1万-3万元/年</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="platform-name">华之译</td>
+                            <td>项目定制 + SaaS订阅</td>
+                            <td>基础系统年费 + 人工编审按量/按人收费</td>
+                            <td>为某政法高校定制"一带一路"编译平台；为某外语大学部署多语种舆情系统</td>
+                            <td>系统部署 <strong>10万-30万元</strong>（一次性）；人工编审 <strong>50-200元/千字</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="platform-name">传神语联</td>
+                            <td>按单/按项目收费</td>
+                            <td>按字数/语种/难度/时效收费</td>
+                            <td>北京冬奥会、上海进博会翻译服务；多家政府机构、智库定制编译</td>
+                            <td>普通级 <strong>100-200元/千字</strong>，专业级 <strong>200-400元/千字</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="platform-name">YiSight</td>
+                            <td>SaaS订阅（推测）</td>
+                            <td>按知识库容量、AI报告生成次数收费</td>
+                            <td>新产品，官网展示报告生成界面，无签约客户公布</td>
+                            <td>推测 <strong>3万-10万元/年</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="platform-name">外研在线CRSDP</td>
+                            <td>机构年费 + 内容授权</td>
+                            <td>平台使用费 + 外研社权威内容授权费</td>
+                            <td>多个高校用户，参与教育部"虚拟教研室"项目，与北外等合作</td>
+                            <td>高校采购 <strong>8万-25万元/年</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="grid-2" style="margin-top:20px;">
+                <div class="card">
+                    <h4 style="margin-bottom:8px;">📌 付费模式分类速查</h4>
+                    <ul style="list-style:none;padding:0;font-size:0.85rem;color:var(--text-secondary);">
+                        <li style="margin-bottom:6px;"><span class="tag tag-blue">纯SaaS订阅</span> 才博、伯索、星火、YiSight、云译</li>
+                        <li style="margin-bottom:6px;"><span class="tag tag-green">内容/资源授权</span> 外研在线CRSDP、知网AI助手</li>
+                        <li style="margin-bottom:6px;"><span class="tag tag-orange">服务消耗型</span> 传神语联、华之译（编审部分）</li>
+                        <li><span class="tag tag-purple">混合型</span> 华之译、云译</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4 style="margin-bottom:8px;">💰 高校/机构采购价格参考区间</h4>
+                    <ul style="list-style:none;padding:0;font-size:0.85rem;color:var(--text-secondary);">
+                        <li style="margin-bottom:6px;"><strong>1万-5万元/年</strong> 伯索（基础版）、星火（小团队）</li>
+                        <li style="margin-bottom:6px;"><strong>5万-15万元/年</strong> 才博、云译（中等用量）、YiSight</li>
+                        <li style="margin-bottom:6px;"><strong>15万-30万元/年</strong> 华之译（含部署）、外研在线CRSDP</li>
+                        <li><strong>按项目计费</strong> 传神语联（翻译）、华之译（编审）</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <p style="color:var(--text-muted);font-size:0.78rem;margin-top:28px;text-align:center;">区域国别研究平台竞品分析报告 · 内部资料 · 2026年6月 · 共9个竞品 · 6大维度</p>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.sidebar-nav a');
+            const sections = document.querySelectorAll('.section[id]');
+            function updateActive() {
+                let current = '';
+                sections.forEach(s => {
+                    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+                });
+                navLinks.forEach(a => {
+                    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+                });
+            }
+            navLinks.forEach(a => a.addEventListener('click', e => {
+                e.preventDefault();
+                const el = document.getElementById(a.getAttribute('href').substring(1));
+                if (el) window.scrollTo({ top: el.offsetTop - 16, behavior: 'smooth' });
+            }));
+            window.addEventListener('scroll', updateActive, { passive: true });
+            updateActive();
+        });
+    </script>
+</body>
+</html>
